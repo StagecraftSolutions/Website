@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="description" content="Stagecraft Solutions: die Open-Source-Plattform für Veranstaltungstechnik. Eine öffentliche Library mit Gerätedaten und ein Open-Source-CRM für Verleih- und Produktionsfirmen, dazu Werkzeuge wie die Rack Manufaktur.">
+<meta name="description" content="Stagecraft Solutions: die Open-Source-Plattform für Veranstaltungstechnik. Eine öffentliche Library mit Gerätedaten und ein Open-Source-ERP für Verleih- und Produktionsfirmen, dazu Werkzeuge wie die Rack Manufaktur.">
 <meta name="theme-color" content="#101213" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#363839" media="(prefers-color-scheme: light)">
 <title>Stagecraft Solutions</title>
@@ -127,14 +127,14 @@ figcaption{font-size:13px;color:var(--faint);margin-top:10px}
 @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.checks-head,.side{grid-template-columns:1fr;gap:16px}}
 @media (max-width:520px){.grid{grid-template-columns:1fr}}
 
-/* Aufbau: CRM oben, Werkzeuge, Library als Grundlage */
+/* Aufbau: ERP oben, Werkzeuge, Library als Grundlage */
 .flowsec{background:var(--panel2)}
 .stack{display:flex;flex-direction:column;margin-top:8px}
 .layer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
 .layer .img{background:#101316;overflow:hidden;min-height:260px}
 .layer .img img{width:100%;height:100%;object-fit:cover;object-position:left top}
 .layer .body,.tool .body{padding:24px 26px;display:flex;flex-direction:column}
-.layer.crm{border:2px solid var(--accent)}
+.layer.erp{border:2px solid var(--accent)}
 .layer.lib{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:linear-gradient(180deg,var(--panel),var(--accent-soft))}
 .layer.lib .img{order:2}
 .role{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
@@ -157,9 +157,9 @@ figcaption{font-size:13px;color:var(--faint);margin-top:10px}
 .tool.planned,.tool.more{border-style:dashed;border-color:var(--line2)}
 .tool .body{padding:18px 20px 20px;flex:1}
 .tool p{font-size:14.5px}
-.crm-hint{border-left:2px solid var(--accent);padding-left:10px;font-size:14px!important}
-.crm-hint b{color:var(--head);font-weight:600}
-.crm-hint i{color:var(--accent);font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.erp-hint{border-left:2px solid var(--accent);padding-left:10px;font-size:14px!important}
+.erp-hint b{color:var(--head);font-weight:600}
+.erp-hint i{color:var(--accent);font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 .band{position:relative;height:58px;display:grid;place-items:center}
 .band:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--accent);opacity:.6}
 .band span{position:relative;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);background:var(--panel2);padding:5px 12px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:20px}
@@ -240,6 +240,7 @@ footer{padding:48px 0 40px}
       <a href="#werkzeuge">Werkzeuge</a>
       <a href="#offen">Offene Daten</a>
       <a href="#faq">FAQ</a>
+      <a href="/doku/">Doku</a>
     </nav>
     <a class="gh" href="https://github.com/StagecraftSolutions" rel="noopener">GitHub</a>
   </div>
@@ -251,12 +252,12 @@ footer{padding:48px 0 40px}
 <section class="hero" aria-labelledby="hero-h">
   <div class="wrap">
     <p class="eyebrow">Open-Source-Plattform für Veranstaltungstechnik</p>
-    <h1 id="hero-h">Offene Daten.<br><em>Offenes CRM.</em></h1>
-    <p class="lead">Stagecraft Solutions ist eine Open-Source-Plattform für Verleih- und Produktionsfirmen. Sie steht auf zwei Säulen: einer öffentlichen Library mit Gerätedaten, die alle nutzen und ergänzen können, und einem Open-Source-CRM, das du selbst betreibst. Ohne Nutzerlizenzen, ohne Abhängigkeit.</p>
+    <h1 id="hero-h">Offene Daten.<br><em>Offenes ERP.</em></h1>
+    <p class="lead">Stagecraft Solutions ist eine Open-Source-Plattform für Verleih- und Produktionsfirmen. Sie steht auf zwei Säulen: einer öffentlichen Library mit Gerätedaten, die alle nutzen und ergänzen können, und einem Open-Source-ERP, das du selbst betreibst. Ohne Nutzerlizenzen, ohne Abhängigkeit.</p>
     <div class="btns">
       <a class="btn primary" href="https://library.stagecraft.solutions/">Library öffnen
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-      <a class="btn" href="#crm">Das CRM</a>
+      <a class="btn" href="#erp">Das ERP</a>
       <a class="btn" href="https://github.com/StagecraftSolutions" rel="noopener">Auf GitHub</a>
     </div>
 
@@ -270,10 +271,10 @@ footer{padding:48px 0 40px}
           <div class="tags"><span class="tag live">Live</span><span class="tag">Offene Daten</span><span class="tag">JSON-API</span></div>
         </div>
       </a>
-      <a class="pillar" href="#crm">
-        <div class="img"><img src="assets/img/stagecraft-projekte.jpg" width="1440" height="900" alt="StageCraft CRM: Projektliste mit Status, Zeitraum, Fortschritt in sechs Bereichen und Engpass-Hinweisen."></div>
+      <a class="pillar" href="#erp">
+        <div class="img"><img src="assets/img/stagecraft-projekte.jpg" width="1440" height="900" alt="StageCraft ERP: Projektliste mit Status, Zeitraum, Fortschritt in sechs Bereichen und Engpass-Hinweisen."></div>
         <div class="body">
-          <p class="num">02 · Open-Source-CRM</p>
+          <p class="num">02 · Open-Source-ERP</p>
           <h2>Projekte, Lager, Crew und Rechnungen in einer Software</h2>
           <p>StageCraft läuft auf deiner Hardware, ist API-first und nimmt Werkzeuge als Plugins auf.</p>
           <div class="tags"><span class="tag dev">In Entwicklung</span><span class="tag">Selbst gehostet</span><span class="tag">AGPL-3.0 geplant</span></div>
@@ -296,12 +297,12 @@ footer{padding:48px 0 40px}
   </div>
 </section>
 
-<!-- 3 · Plattform: Library und CRM -->
+<!-- 3 · Plattform: Library und ERP -->
 <section id="plattform" class="flowsec" aria-labelledby="pf-h">
   <div class="wrap">
     <p class="eyebrow">Die Plattform</p>
     <h2 id="pf-h">Zwei offene Säulen. Alles andere baut darauf auf.</h2>
-    <p class="sub">Die Library liefert die Daten, das CRM führt sie im Betrieb zusammen. Beide sind offen: Du kannst die Daten verwenden, den Code lesen, selbst hosten und mitentwickeln.</p>
+    <p class="sub">Die Library liefert die Daten, das ERP führt sie im Betrieb zusammen. Beide sind offen: Du kannst die Daten verwenden, den Code lesen, selbst hosten und mitentwickeln.</p>
 
     <div class="stack">
       <article class="layer lib" id="library">
@@ -329,11 +330,11 @@ footer{padding:48px 0 40px}
 
       <div class="band" aria-hidden="true"><span>liefert die Daten für</span></div>
 
-      <article class="layer crm" id="crm">
+      <article class="layer erp" id="erp">
         <div class="img"><img src="assets/img/stagecraft-projekte.jpg" width="1440" height="900" loading="lazy" alt="StageCraft: Projektliste mit Status, Zeitraum, Fortschritt in sechs Bereichen und Engpass-Hinweisen."></div>
         <div class="body">
-          <p class="role">Säule 2 · Open-Source-CRM</p>
-          <h3>StageCraft CRM</h3>
+          <p class="role">Säule 2 · Open-Source-ERP</p>
+          <h3>StageCraft ERP</h3>
           <div class="tags"><span class="tag dev">In Entwicklung</span><span class="tag">Selbst gehostet</span><span class="tag">API-first</span><span class="tag">Plugins</span></div>
           <p>Software für Verleih- und Produktionsfirmen: Kontakte, Projekte, Angebote, Material und Lager, Crew, Fuhrpark, Werkstatt, Rechnungen. Ohne Nutzerlizenzen, auf eigener Hardware.</p>
           <p>Werkzeuge hängen sich als Plugin ein: Sie bekommen Ereignisse, nutzen die REST-API und zeigen eigene Seiten im Projekt oder am Artikel. Die Plugin-Schnittstelle ist in den Grundzügen fertig.</p>
@@ -349,7 +350,7 @@ footer{padding:48px 0 40px}
   <div class="wrap">
     <p class="eyebrow">Werkzeuge</p>
     <h2 id="wz-h">Werkzeuge auf der Plattform</h2>
-    <p class="sub">Jedes Werkzeug liest die Library und kann sich als Plugin ans CRM hängen. Alle laufen auch allein im Browser, ohne CRM und ohne Konto.</p>
+    <p class="sub">Jedes Werkzeug liest die Library und kann sich als Plugin ans ERP hängen. Alle laufen auch allein im Browser, ohne ERP und ohne Konto.</p>
     <div class="tools">
       <article class="tool">
         <div class="img"><img src="assets/img/rack-manufaktur-konfigurator.webp" width="2880" height="1800" loading="lazy" alt="Rack Manufaktur: Konfigurator mit Vorderansicht eines bestückten 8-HE-Racks."></div>
@@ -357,7 +358,7 @@ footer{padding:48px 0 40px}
           <h3>Rack Manufaktur</h3>
           <div class="tags"><span class="tag live">Live</span><span class="tag">MIT</span></div>
           <p>Konfigurator für 19″-Rack-Cases: bestücken, prüfen, Stückliste, Bestellung, Bohrplan.</p>
-          <p class="crm-hint"><b>Im CRM:</b> Ein geplantes Rack wird als Set mit seinem Inhalt ins CRM geladen und dort gebucht, gepackt und abgerechnet. <i>Geplant.</i></p>
+          <p class="erp-hint"><b>Im ERP:</b> Ein geplantes Rack wird als Set mit seinem Inhalt ins ERP geladen und dort gebucht, gepackt und abgerechnet. <i>Geplant.</i></p>
           <div class="links"><a href="https://rack.stagecraft.solutions/">Rack konfigurieren</a><a href="#pruefungen">Prüfungen</a><a href="https://github.com/StagecraftSolutions/Rackmanufactur" rel="noopener">Quellcode</a></div>
         </div>
       </article>
@@ -367,7 +368,7 @@ footer{padding:48px 0 40px}
           <h3>Bühnenkonfigurator</h3>
           <div class="tags"><span class="tag plan">Geplant</span></div>
           <p>Bühnen aus Nivtec- und Innodeck-Podesten planen, mit Stückliste.</p>
-          <p class="crm-hint"><b>Im CRM:</b> Die Bühne kommt mit allen Teilen ins Projekt.</p>
+          <p class="erp-hint"><b>Im ERP:</b> Die Bühne kommt mit allen Teilen ins Projekt.</p>
         </div>
       </article>
       <article class="tool planned">
@@ -376,7 +377,7 @@ footer{padding:48px 0 40px}
           <h3>Kabelplaner</h3>
           <div class="tags"><span class="tag plan">Geplant</span></div>
           <p>Kabelwege und Kabellängen planen.</p>
-          <p class="crm-hint"><b>Im CRM:</b> Im verknüpften Projekt passt er die Kabel automatisch an.</p>
+          <p class="erp-hint"><b>Im ERP:</b> Im verknüpften Projekt passt er die Kabel automatisch an.</p>
         </div>
       </article>
       <article class="tool more">
@@ -384,8 +385,8 @@ footer{padding:48px 0 40px}
         <div class="body">
           <h3>Dein Werkzeug</h3>
           <div class="tags"><span class="tag">Offen</span></div>
-          <p>Jedes Werkzeug, das die Library liest, kann sich als Plugin ans CRM hängen. Ideen an <a href="mailto:feature@stagecraft.solutions">feature@stagecraft.solutions</a>.</p>
-          <p class="crm-hint"><b>Für alle gilt:</b> läuft auch allein, ohne CRM und ohne Konto.</p>
+          <p>Jedes Werkzeug, das die Library liest, kann sich als Plugin ans ERP hängen. Ideen an <a href="mailto:feature@stagecraft.solutions">feature@stagecraft.solutions</a>.</p>
+          <p class="erp-hint"><b>Für alle gilt:</b> läuft auch allein, ohne ERP und ohne Konto.</p>
         </div>
       </article>
     </div>
@@ -522,12 +523,12 @@ footer{padding:48px 0 40px}
         <p>Der Konfigurator speichert den letzten Stand der Library im Browser. Nur der erste Start braucht eine Verbindung. Jedes Projekt enthält die Daten, die es nutzt, und öffnet sich auch offline. Ganz ohne Internet liest er einen geklonten Library-Ordner.</p>
       </div>
       <div>
-        <h3>Brauche ich das CRM für die Werkzeuge?</h3>
-        <p>Nein. Jedes Werkzeug läuft allein im Browser. Das CRM ist der Ort, an dem alles zusammenläuft: Ein geplantes Rack wird dort zum Set, eine Bühne zum Material im Projekt. Diese Anbindungen sind geplant.</p>
+        <h3>Brauche ich das ERP für die Werkzeuge?</h3>
+        <p>Nein. Jedes Werkzeug läuft allein im Browser. Das ERP ist der Ort, an dem alles zusammenläuft: Ein geplantes Rack wird dort zum Set, eine Bühne zum Material im Projekt. Diese Anbindungen sind geplant.</p>
       </div>
       <div>
         <h3>Was ist ein Plugin?</h3>
-        <p>Ein eigener Dienst, der sich ans StageCraft CRM anbindet. Er bekommt Ereignisse, nutzt die REST-API und zeigt eigene Seiten im Projekt oder am Artikel. Im CRM selbst läuft kein fremder Code.</p>
+        <p>Ein eigener Dienst, der sich ans StageCraft ERP anbindet. Er bekommt Ereignisse, nutzt die REST-API und zeigt eigene Seiten im Projekt oder am Artikel. Im ERP selbst läuft kein fremder Code.</p>
       </div>
       <div>
         <h3>Kann ich das selbst hosten?</h3>
@@ -557,13 +558,14 @@ footer{padding:48px 0 40px}
     <div class="foot">
       <div>
         <a class="logo" href="./"><svg class="mark" viewBox="0 0 362 370" aria-hidden="true"><defs><linearGradient id="mk2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#08BFFF"/><stop offset="1" stop-color="#0757FF"/></linearGradient></defs><g fill="url(#mk2)"><path d="M18 105 L344 0 L344 91 Q344 110 326 117 L18 216 Z"/><path d="M18 278 L270 202 Q296 194 270 181 L151 150 L344 169 L344 244 Q344 266 323 273 L18 370 Z"/></g></svg>Stagecraft <small>Solutions</small></a>
-        <p>Die Open-Source-Plattform für Veranstaltungstechnik: eine öffentliche Library, ein offenes CRM und Werkzeuge wie die Rack Manufaktur.</p>
+        <p>Die Open-Source-Plattform für Veranstaltungstechnik: eine öffentliche Library, ein offenes ERP und Werkzeuge wie die Rack Manufaktur.</p>
       </div>
       <div>
         <h4>Plattform</h4>
         <ul>
           <li><a href="https://library.stagecraft.solutions/">Library</a></li>
-          <li><a href="#crm">StageCraft CRM</a></li>
+          <li><a href="#erp">StageCraft ERP</a></li>
+          <li><a href="/doku/">Dokumentation</a></li>
           <li><a href="https://rack.stagecraft.solutions/">Rack Manufaktur</a></li>
         </ul>
       </div>
