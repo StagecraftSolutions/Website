@@ -169,6 +169,11 @@ figcaption{font-size:13px;color:var(--faint);margin-top:10px}
 .libshots figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .libshots .img{aspect-ratio:16/10;background:#101316;overflow:hidden;border-bottom:1px solid var(--line)}
 .libshots img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.libshots.three{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.libshots.three{grid-template-columns:1fr}}
+.tool.featured .img img{object-position:center}
+.tool.more{grid-column:1/-1}
+.tool.more .ph{display:none}
 .libshots figcaption{margin:0;padding:12px 16px 14px;font-size:14px;color:var(--muted)}
 .libshots figcaption b{display:block;color:var(--head);font-weight:600;font-size:15px;margin-bottom:2px}
 @media (max-width:760px){.libshots{grid-template-columns:1fr}}
@@ -266,7 +271,7 @@ footer{padding:48px 0 40px}
 
     <div class="pillars">
       <a class="pillar" href="#library">
-        <div class="img"><img src="assets/img/library-start.webp" width="2880" height="1800" alt="Startseite der Stagecraft Library: große Suche „Was suchst du?“ mit Beispielsuchen, darunter 429 Artikel, 39 Unterkategorien, 41 Hersteller und die Kategorien als Ordner."></div>
+        <div class="img"><img src="assets/img/library-start.webp" width="2880" height="1800" alt="Startseite der Stagecraft Library: große Suche „Was suchst du?“ mit Beispielsuchen, darunter 604 Artikel, 48 Unterkategorien, 51 Hersteller und die Kategorien als Ordner."></div>
         <div class="body">
           <p class="num">01 · Freie Gerätedatenbank</p>
           <h2>Die Gerätedaten der Branche, offen für alle</h2>
@@ -275,7 +280,7 @@ footer{padding:48px 0 40px}
         </div>
       </a>
       <a class="pillar" href="#erp">
-        <div class="img"><img src="assets/img/stagecraft-projekte.jpg" width="1440" height="900" alt="StageCraft Verleihsoftware: Projektliste mit Status, Zeitraum, Fortschritt in sechs Bereichen und Engpass-Hinweisen."></div>
+        <div class="img"><img src="assets/img/stagecraft-projekte.webp" width="1800" height="1125" alt="StageCraft Verleihsoftware: Projektliste mit Status, Zeitraum, Fortschritt je Bereich und Nettobetrag, mit erfundenen Beispieldaten."></div>
         <div class="body">
           <p class="num">02 · Verleihsoftware</p>
           <h2>Projekte, Lager, Crew und Rechnungen in einer Software</h2>
@@ -291,12 +296,12 @@ footer{padding:48px 0 40px}
 <section class="stats" aria-label="Kennzahlen">
   <div class="wrap">
     <ul>
-      <li><b>429</b><span>Artikel in der öffentlichen Library</span></li>
-      <li><b>107</b><span>maßstäbliche Front- und Rückansichten</span></li>
-      <li><b>41</b><span>Hersteller in der Library</span></li>
+      <li><b>604</b><span>Artikel in der öffentlichen Library</span></li>
+      <li><b>145</b><span>maßstäbliche Front- und Rückansichten</span></li>
+      <li><b>51</b><span>Hersteller in der Library</span></li>
       <li><b>0</b><span>Nutzerlizenzen, Konten oder Tracker</span></li>
     </ul>
-    <p class="src">Stand der Daten: Library-Repository, 01.12.2026.</p>
+    <p class="src">Stand der Daten: Library-Repository, 31.12.2026.</p>
   </div>
 </section>
 
@@ -314,7 +319,7 @@ footer{padding:48px 0 40px}
           <p class="role">Säule 1 · Öffentliche Library</p>
           <h3>Stagecraft Library</h3>
           <div class="tags"><span class="tag live">Live</span><span class="tag">Offene Daten</span><span class="tag">JSON-API</span><span class="tag">Offline</span></div>
-          <p>Offene Artikeldatenbank für Veranstaltungstechnik: 429 Artikel und 107 maßstäbliche Ansichten, Jeder kann Geräte ergänzen und korrigieren.</p>
+          <p>Offene Artikeldatenbank für Veranstaltungstechnik: 604 Artikel und 145 maßstäbliche Ansichten. Jeder kann Geräte ergänzen und korrigieren.</p>
           <p>Neben Maßen und Gewicht stehen dort Anschlüsse je Geräteseite, Steckgesichter und 3D-Modelle. So können Planungswerkzeuge Rackbelegung, Verkabelung und 3D-Planung selbst ableiten. Abrufbar über <code>library.stagecraft.solutions</code> oder als geklonter Ordner, ganz ohne Internet.</p>
           <div class="links"><a href="https://library.stagecraft.solutions/">Library öffnen</a><a href="https://github.com/StagecraftSolutions/Library" rel="noopener">Quellcode</a><a href="#offen">Daten abrufen</a></div>
         </div>
@@ -322,19 +327,19 @@ footer{padding:48px 0 40px}
 
       <div class="libshots">
         <figure>
-          <div class="img"><img src="assets/img/library-ansicht.webp" width="1800" height="1640" loading="lazy" alt="Artikel Shure Axient Digital AD4D in der Library: maßstäbliche Vorder- und Rückansicht mit allen Anschlüssen, darunter Einbau in die 19″-Rackschiene."></div>
+          <div class="img"><img src="assets/img/library-ansicht.webp" width="1716" height="1072" loading="lazy" alt="Artikel Shure Axient Digital AD4D in der Library: maßstäbliche Vorder- und Rückansicht mit allen Anschlüssen, darunter Einbau in die 19″-Rackschiene."></div>
           <figcaption><b>Vorder- und Rückansicht</b> Maßstäblich in mm, mit der Position jedes Anschlusses.</figcaption>
         </figure>
         <figure>
-          <div class="img"><img src="assets/img/library-3d.webp" width="1800" height="1640" loading="lazy" alt="Artikel Rackwanne 1 HE in der Library: drehbares 3D-Modell mit Knöpfen für 3D, Vorn, Seite und Oben und den Maßen 483 × 43,6 × 375 mm."></div>
-          <figcaption><b>3D-Modell</b> STL, OBJ oder glTF am Artikel hinterlegen und im Browser drehen.</figcaption>
+          <div class="img"><img src="assets/img/library-3d.webp" width="1468" height="918" loading="lazy" alt="ProCase QSD-Rack in der Library als drehbares 3D-Modell mit Rollen und Rackschienen."></div>
+          <figcaption><b>3D-Ansicht</b> Racks, Geräte und Zubehör im Browser drehen, Cases mit Höhe, Rollen und hinterer Schiene.</figcaption>
         </figure>
       </div>
 
       <div class="band" aria-hidden="true"><span>liefert die Daten für</span></div>
 
       <article class="layer erp" id="erp">
-        <div class="img"><img src="assets/img/stagecraft-projekte.jpg" width="1440" height="900" loading="lazy" alt="StageCraft: Projektliste mit Status, Zeitraum, Fortschritt in sechs Bereichen und Engpass-Hinweisen."></div>
+        <div class="img"><img src="assets/img/stagecraft-projekte.webp" width="1800" height="1125" loading="lazy" alt="StageCraft Verleihsoftware: Projektliste mit Status, Zeitraum, Fortschritt je Bereich und Nettobetrag, mit erfundenen Beispieldaten."></div>
         <div class="body">
           <p class="role">Säule 2 · Verleihsoftware</p>
           <h3>StageCraft Verleihsoftware</h3>
@@ -344,6 +349,26 @@ footer{padding:48px 0 40px}
           <p class="note">Pilotbetrieb in Vorbereitung. Der Quellcode wird mit dem Pilotbetrieb veröffentlicht, geplant unter der Open-Source-Lizenz AGPL-3.0.</p>
         </div>
       </article>
+
+      <div class="libshots">
+        <figure>
+          <div class="img"><img src="assets/img/stagecraft-equipment.webp" width="1800" height="1125" loading="lazy" alt="Projekt in StageCraft: Materialliste mit Verfügbarkeit je Artikel, Zeitplan und Kalkulation rechts."></div>
+          <figcaption><b>Material im Projekt</b> Verfügbarkeit je Position, Zeitplan und Preis nebeneinander.</figcaption>
+        </figure>
+        <figure>
+          <div class="img"><img src="assets/img/stagecraft-planer.webp" width="1800" height="1125" loading="lazy" alt="Planer in StageCraft: Projekte und Personal auf einer gemeinsamen Zeitachse."></div>
+          <figcaption><b>Planer</b> Projekte, Personal und Engpässe auf einer Zeitachse.</figcaption>
+        </figure>
+        <figure>
+          <div class="img"><img src="assets/img/stagecraft-packliste.webp" width="1800" height="1125" loading="lazy" alt="Packliste in StageCraft mit Buchungsstufen und Feld zum Scannen."></div>
+          <figcaption><b>Lager und Packliste</b> Packen, verladen und zurückbuchen, auch per Scan.</figcaption>
+        </figure>
+        <figure>
+          <div class="img"><img src="assets/img/stagecraft-finanzen.webp" width="1800" height="1125" loading="lazy" alt="Finanzen eines Projekts in StageCraft: Umsatz, Deckungsbeitrag, offene Beträge und Kalkulation."></div>
+          <figcaption><b>Finanzen</b> Umsatz, Deckungsbeitrag und offene Beträge je Projekt.</figcaption>
+        </figure>
+      </div>
+
     </div>
   </div>
 </section>
@@ -353,43 +378,27 @@ footer{padding:48px 0 40px}
   <div class="wrap">
     <p class="eyebrow">Werkzeuge</p>
     <h2 id="wz-h">Werkzeuge auf der Plattform</h2>
-    <p class="sub">Werkzeuge lesen die Library und lassen sich mit der Verleihsoftware verbinden. Sie sollen auch allein im Browser laufen, ohne Verleihsoftware und ohne Konto. Die Rack Manufaktur gibt es heute, die Planer darunter sind unser Ausblick.</p>
+    <p class="sub">Werkzeuge lesen die Library und lassen sich mit der Verleihsoftware verbinden. Sie sollen auch allein im Browser laufen, ohne Verleihsoftware und ohne Konto. Die Rack Manufaktur gibt es heute, Vision wächst gerade.</p>
     <div class="tools">
       <article class="tool featured">
-        <div class="img"><img src="assets/img/rack-manufaktur-konfigurator.webp" width="2880" height="1800" loading="lazy" alt="Rack Manufaktur: Konfigurator mit Vorderansicht eines bestückten 8-HE-Racks."></div>
+        <div class="img"><img src="assets/img/rack-3d-schublade.webp" width="1800" height="1125" loading="lazy" alt="Rack Manufaktur in 3D: ProCase-Rack mit geöffneter Schublade, darin eine Einlage mit Handsendern, Taschensendern und Akkus."></div>
         <div class="body">
           <h3>Rack Manufaktur</h3>
           <div class="tags"><span class="tag live">Live</span><span class="tag">MIT</span></div>
-          <p>Konfigurator für 19″-Rack-Cases: bestücken, prüfen, Stückliste, Bestellung, Bohrplan.</p>
+          <p>Konfigurator für 19″-Rack-Cases: bestücken, in 3D ansehen, verkabeln, prüfen, Stückliste, Bestellung, Bohrplan.</p>
           <p class="erp-hint"><b>Mit StageCraft:</b> Ein geplantes Rack wird als Set mit seinem Inhalt in StageCraft geladen und dort gebucht, gepackt und abgerechnet. <i>Geplant.</i></p>
           <div class="links"><a href="https://rack.stagecraft.solutions/">Rack konfigurieren</a><a href="#pruefungen">Prüfungen</a><a href="https://github.com/StagecraftSolutions/Rackmanufactur" rel="noopener">Quellcode</a></div>
         </div>
       </article>
-      <article class="tool planned">
-        <div class="ph" aria-hidden="true"><svg viewBox="0 0 120 64" width="120" height="64"><path d="M8 44 36 30l40 8 36-16" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 44v12M36 30v26M76 38v18M112 22v34" stroke="currentColor" stroke-width="2"/><path d="M8 56h104" stroke="currentColor" stroke-width="2"/></svg></div>
+      <article class="tool featured">
+        <div class="img"><img src="assets/img/vision.webp" width="1440" height="1212" loading="lazy" alt="Vision: Bühne aus zwölf Podesten mit Traversenbogen und vier Scheinwerfern in 3D, rechts die Materialliste."></div>
         <div class="body">
-          <h3>Podestplaner</h3>
-          <div class="tags"><span class="tag plan">Geplant</span></div>
-          <p>Bühnen aus Nivtec- und Bütec-Podesten planen, mit Stückliste.</p>
-          <p class="erp-hint"><b>Mit StageCraft:</b> Die Bühne kommt mit allen Teilen ins Projekt.</p>
-        </div>
-      </article>
-      <article class="tool planned">
-        <div class="ph" aria-hidden="true"><svg viewBox="0 0 120 64" width="120" height="64"><path d="M14 58V14h92v44" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 58h104" stroke="currentColor" stroke-width="2"/><path d="M40 14v8M80 14v8" stroke="currentColor" stroke-width="2"/><circle cx="40" cy="26" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="80" cy="26" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M37 30 26 58M43 30l14 28M77 30 63 58M83 30l11 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/></svg></div>
-        <div class="body">
-          <h3>Raumplaner</h3>
-          <div class="tags"><span class="tag plan">Geplant</span><span class="tag">Open Source</span></div>
-          <p>Räume planen und Lampen und Geräte darin platzieren, als offener Visualizer. Die Gerätedaten kommen aus der Library und aus öffentlichen GDTF-Bibliotheken.</p>
-          <p class="erp-hint"><b>Mit StageCraft:</b> Verbunden mit dem Inventar: geplant wird mit dem Material, das du hast.</p>
-        </div>
-      </article>
-      <article class="tool planned">
-        <div class="ph" aria-hidden="true"><svg viewBox="0 0 120 64" width="120" height="64"><circle cx="16" cy="32" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="104" cy="32" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 32c18 0 18-20 36-20s18 40 36 40" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/></svg></div>
-        <div class="body">
-          <h3>Kabelplaner</h3>
-          <div class="tags"><span class="tag plan">Geplant</span></div>
-          <p>Kabelwege und Kabellängen planen.</p>
-          <p class="erp-hint"><b>Mit StageCraft:</b> Im verknüpften Projekt passt er die Kabel automatisch an.</p>
+          <h3>Vision: Bühnenplaner und Kabelwege</h3>
+          <div class="tags"><span class="tag dev">In Entwicklung</span></div>
+          <p>Bühne aus Podesten, Traversen und Lampen in 3D planen. Die Teile rasten ein, die Materialliste zählt mit.</p>
+          <p>Als Nächstes: Kabelwege im Plan zeichnen und die Längen daraus berechnen. Später Live-Vorschau mit Art-Net.</p>
+          <p class="erp-hint"><b>Mit StageCraft:</b> Material und Plan bleiben gleich. <i>Geplant.</i></p>
+          <div class="links"><a href="https://vision.stagecraft.solutions/">Vision ansehen</a><a href="https://github.com/StagecraftSolutions/vision" rel="noopener">Quellcode</a></div>
         </div>
       </article>
       <article class="tool more">
@@ -402,6 +411,21 @@ footer{padding:48px 0 40px}
         </div>
       </article>
     </div>
+    <div class="libshots three">
+        <figure>
+          <div class="img"><img src="assets/img/rack-3d-case.webp" width="1600" height="1000" loading="lazy" alt="Bestücktes ProCase-Rackmodul auf Rollen in der 3D-Ansicht."></div>
+          <figcaption><b>Ganzes Case in 3D</b> Mit Geräten, Schubladen und Rollen.</figcaption>
+        </figure>
+        <figure>
+          <div class="img"><img src="assets/img/rack-3d-kabel.webp" width="1600" height="1000" loading="lazy" alt="3D-Ansicht von hinten: Kabel verbinden Funkempfänger mit dem Steckerfeld."></div>
+          <figcaption><b>Verkabelung</b> Kabel verbinden, Wege und Längen in 3D sehen.</figcaption>
+        </figure>
+        <figure>
+          <div class="img"><img src="assets/img/rack-manufaktur-konfigurator.webp" width="2880" height="1800" loading="lazy" alt="Rack Manufaktur: Editor mit Vorderansicht eines bestückten Racks."></div>
+          <figcaption><b>Bestücken</b> Vorn, hinten, von der Seite und in 3D.</figcaption>
+        </figure>
+    </div>
+
   </div>
 </section>
 
@@ -465,7 +489,7 @@ footer{padding:48px 0 40px}
       </figure>
       <div>
         <h3>Was er nicht weiß</h3>
-        <p>Die Prüfungen sind so gut wie die Daten. Viele Artikel in der Library sind als „ungeprüft“ oder „Platzhalter“ markiert. Kabelradien, Stecker auf der Rückseite und Lüftung rechnet der Konfigurator nicht ein.</p>
+        <p>Die Prüfungen sind so gut wie die Daten. Viele Artikel in der Library sind als „ungeprüft“ oder „Platzhalter“ markiert. Kabelradien und Lüftung rechnet der Konfigurator nicht ein.</p>
         <p>Vor Bestellung und Fertigung gilt: Maße beim Hersteller prüfen.</p>
       </div>
     </div>
