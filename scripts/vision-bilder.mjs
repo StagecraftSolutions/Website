@@ -31,7 +31,7 @@ const SHOTS = [
   { name: "patch", start: "buehne_l", tun: async (p) => { await p.getByRole("button", { name: "Patch", exact: true }).click(); } },
   { name: "effekte", start: "beispiel_effekte", tun: fit },
   // Anordnen (Vision v0.15.0): Scheinwerfer am Gurt, Bässe im Kreis, Podeste am gezeichneten Pfad
-  { name: "anordnen", start: "buehne_m", web: [270, 190, 880, 550], tun: async (p) => { await p.mouse.click(720, 388); await arrange(p, "rail"); await p.mouse.move(700, 333); await p.mouse.click(700, 333); await p.waitForTimeout(500); } },
+  { name: "anordnen", start: "buehne_m", tun: async (p) => { await p.mouse.click(720, 388); await arrange(p, "rail"); await p.mouse.move(700, 333); await p.mouse.click(700, 333); await p.waitForTimeout(500); } },
   { name: "anordnen-kreis", start: "buehne_m", tun: async (p) => { await p.mouse.click(533, 640); await arrange(p, "circle"); const z = p.locator("#twin").getByLabel("Vorn/hinten"); await z.fill("3900"); await z.press("Enter"); await p.mouse.move(700, 500); await p.mouse.wheel(0, 300); } },
   { name: "anordnen-pfad", start: "buehne", tun: async (p) => {
     await p.locator("#deck-w").fill("2"); await p.locator("#deck-d").fill("1"); await p.locator("#deck-fill").click(); await p.getByRole("button", { name: "Auswählen", exact: true }).click();
