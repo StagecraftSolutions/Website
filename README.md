@@ -2,7 +2,9 @@
 
 Landingpage von Stagecraft Solutions unter `stagecraft.solutions`.
 
-**Stand:** Landingpage als Open-Source-Plattform: Hero mit Slogan und den zwei Säulen (öffentliche Library, Open-Source-ERP), Kennzahlen, Plattform, Werkzeuge (Rack Manufaktur u. a.), Prüfungen der Rack Manufaktur, offenen Daten, FAQ, Impressum und Datenschutz. Noch `noindex`.
+**Stand:** Zwei Hauptwerkzeuge: Vision (mit Traversen, Line-Array, Bühne, Rack, Rackblende, Venue) und StageCraft als Planer. Darunter die Library als Datenbasis, die Rack Manufaktur, offene Daten, FAQ, Impressum und Datenschutz. Noch `noindex`.
+
+**Bilder von Vision** für Webseite und Doku nimmt `node scripts/vision-bilder.mjs <Adresse> [--doku <Pfad zu StageCraft-Doku>]` neu auf. Kommt in Vision eine sichtbare Funktion dazu, laufen Bild, Doku und bei einem eigenen Werkzeug die Kachel hier in derselben Runde mit. Erst freigeben, wenn die passende Vision-Version online ist, die Kacheln verlinken direkt hinein (`?start=…`).
 
 Lokal ansehen: `python3 -m http.server 8771 -d public`, dann <http://localhost:8771/>. Keine externen Quellen; Schriften (OFL 1.1) und Bilder liegen in `public/assets/`.
 

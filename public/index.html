@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="description" content="Verleihsoftware für Veranstaltungstechnik, als Open Source: Material und Lager verwalten, Projekte und Personal planen, Angebote und Rechnungen schreiben. Dazu eine freie Gerätedatenbank und ein 19-Zoll-Rack-Konfigurator.">
+<meta name="description" content="Offene Software für Veranstaltungstechnik. Vision plant Bühne, Traversen, Line-Arrays, Racks und Licht in 3D im Browser. StageCraft plant Projekte, Material, Personal und Rechnungen. Dazu eine freie Gerätedatenbank.">
 <meta name="theme-color" content="#101213" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#363839" media="(prefers-color-scheme: light)">
-<title>Stagecraft: Verleihsoftware für Veranstaltungstechnik (Open Source)</title>
+<title>Stagecraft: Vision und StageCraft, offene Planung für Veranstaltungstechnik</title>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
@@ -187,6 +187,22 @@ figcaption{font-size:13px;color:var(--faint);margin-top:10px}
 @media (max-width:760px){.tool.featured{grid-template-columns:1fr}.tool.featured .img{aspect-ratio:16/10;min-height:0;border-right:0;border-bottom:1px solid var(--line)}}
 @media (max-width:560px){.tools{grid-template-columns:1fr}}
 
+/* Vision: Einzelwerkzeuge */
+.vtools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.vt{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;transition:border-color .15s}
+.vt:hover{border-color:var(--accent)}
+.vt .img{aspect-ratio:16/10;background:#101316;border-bottom:1px solid var(--line)}
+.vt .img img{width:100%;height:100%;object-fit:cover}
+.vt .body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.vt h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:8px}
+.vt p{color:var(--muted);font-size:14.5px;margin:0 0 12px}
+.vt .go{margin-top:auto;color:var(--accent);font-weight:600;font-size:15px}
+.vt:hover .go{text-decoration:underline;text-underline-offset:3px}
+.layer.live .img img{object-position:center}
+.hint{font-size:13.5px;color:var(--faint);margin:14px 0 0;max-width:760px}
+@media (max-width:960px){.vtools{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.vtools{grid-template-columns:1fr}}
+
 /* Vergleich */
 .tablewrap{margin-top:28px;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px}
@@ -244,9 +260,10 @@ footer{padding:48px 0 40px}
   <div class="wrap">
     <a class="logo" href="./" aria-label="Stagecraft Solutions, Startseite"><svg class="mark" viewBox="0 0 362 370" aria-hidden="true"><defs><linearGradient id="mk1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#08BFFF"/><stop offset="1" stop-color="#0757FF"/></linearGradient></defs><g fill="url(#mk1)"><path d="M18 105 L344 0 L344 91 Q344 110 326 117 L18 216 Z"/><path d="M18 278 L270 202 Q296 194 270 181 L151 150 L344 169 L344 244 Q344 266 323 273 L18 370 Z"/></g></svg>Stagecraft <small>Solutions</small></a>
     <nav aria-label="Abschnitte">
-      <a href="#plattform">Plattform</a>
-      <a href="#werkzeuge">Werkzeuge</a>
-      <a href="#offen">Offene Daten</a>
+      <a href="#vision">Vision</a>
+      <a href="#erp">StageCraft</a>
+      <a href="#library">Library</a>
+      <a href="#werkzeuge">Rack Manufaktur</a>
       <a href="#faq">FAQ</a>
       <a href="/doku/">Doku</a>
     </nav>
@@ -260,31 +277,31 @@ footer{padding:48px 0 40px}
 <section class="hero" aria-labelledby="hero-h">
   <div class="wrap">
     <p class="eyebrow">Open-Source-Software für Veranstaltungstechnik</p>
-    <h1 id="hero-h">Verleihsoftware.<br><em>Offen für alle.</em></h1>
-    <p class="lead">Stagecraft ist Software für Veranstaltungstechnik: Verleih- und Produktionsfirmen verwalten damit Material und Lager, planen Projekte und Personal und schreiben Angebote und Rechnungen. Dazu gibt es eine freie Gerätedatenbank, die alle nutzen und ergänzen können. Ohne Lizenzkosten pro Nutzer, ohne Abhängigkeit.</p>
+    <h1 id="hero-h">Veranstaltungen planen.<br><em>Offen für alle.</em></h1>
+    <p class="lead">Zwei Werkzeuge für Veranstaltungstechnik: In Vision planst du Bühne, Traversen, Ton, Licht und Racks in 3D. In StageCraft planst du das Projekt dazu, mit Material, Personal, Angebot und Rechnung. Beide bauen auf einer freien Gerätedatenbank auf.</p>
     <div class="btns">
-      <a class="btn primary" href="https://library.stagecraft.solutions/">Library öffnen
+      <a class="btn primary" href="https://vision.stagecraft.solutions/">Vision im Browser öffnen
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-      <a class="btn" href="#erp">Die Verleihsoftware</a>
-      <a class="btn" href="https://github.com/StagecraftSolutions" rel="noopener">Auf GitHub</a>
+      <a class="btn" href="#erp">StageCraft ansehen</a>
+      <a class="btn" href="https://library.stagecraft.solutions/">Library öffnen</a>
     </div>
 
     <div class="pillars">
-      <a class="pillar" href="#library">
-        <div class="img"><img src="assets/img/library-start.webp" width="2880" height="1800" alt="Startseite der Stagecraft Library: große Suche „Was suchst du?“ mit Beispielsuchen, darunter 604 Artikel, 48 Unterkategorien, 51 Hersteller und die Kategorien als Ordner."></div>
+      <a class="pillar" href="#vision">
+        <div class="img"><img src="assets/img/vision-live.webp" width="1320" height="825" alt="Live-Ansicht in Vision: Bühne mit Traversendach, Line-Arrays an den Auslegern und bunt leuchtenden Scheinwerfern im Nebel."></div>
         <div class="body">
-          <p class="num">01 · Freie Gerätedatenbank</p>
-          <h2>Die Gerätedaten der Branche, offen für alle</h2>
-          <p>Maße, Gewichte, Anschlüsse, maßstäbliche Ansichten und 3D-Modelle. Frei nutzbar und auch für andere Programme abrufbar.</p>
-          <div class="tags"><span class="tag live">Live</span><span class="tag">Offene Daten</span><span class="tag">JSON-API</span></div>
+          <p class="num">01 · Planen in 3D</p>
+          <h2>Vision</h2>
+          <p>Traversen, Line-Array, Bühne, Rack, Rackblende und Venue: jedes Teil einzeln planen oder alles zusammen in einem Design.</p>
+          <div class="tags"><span class="tag live">Im Browser nutzbar</span><span class="tag">Ohne Konto</span></div>
         </div>
       </a>
       <a class="pillar" href="#erp">
-        <div class="img"><img src="assets/img/stagecraft-projekte.webp" width="1800" height="1125" alt="StageCraft Verleihsoftware: Projektliste mit Status, Zeitraum, Fortschritt je Bereich und Nettobetrag, mit erfundenen Beispieldaten."></div>
+        <div class="img"><img src="assets/img/stagecraft-planer.webp" width="1800" height="1125" alt="Planer in StageCraft: Projekte und Personal auf einer gemeinsamen Zeitachse, mit erfundenen Beispieldaten."></div>
         <div class="body">
-          <p class="num">02 · Verleihsoftware</p>
-          <h2>Projekte, Lager, Crew und Rechnungen in einer Software</h2>
-          <p>StageCraft läuft auf deinem eigenen Server und lässt sich um weitere Werkzeuge erweitern.</p>
+          <p class="num">02 · Projekte und Verleih</p>
+          <h2>StageCraft</h2>
+          <p>Der Planer für den Betrieb: Projekte, Material und Lager, Crew, Fuhrpark, Angebote und Rechnungen auf dem eigenen Server.</p>
           <div class="tags"><span class="tag dev">In Entwicklung</span><span class="tag">Eigener Server</span><span class="tag">Open Source geplant</span></div>
         </div>
       </a>
@@ -296,55 +313,101 @@ footer{padding:48px 0 40px}
 <section class="stats" aria-label="Kennzahlen">
   <div class="wrap">
     <ul>
-      <li><b>604</b><span>Artikel in der öffentlichen Library</span></li>
-      <li><b>145</b><span>maßstäbliche Front- und Rückansichten</span></li>
-      <li><b>51</b><span>Hersteller in der Library</span></li>
+      <li><b>792</b><span>Artikel in der öffentlichen Library</span></li>
+      <li><b>161</b><span>maßstäbliche Front- und Rückansichten</span></li>
+      <li><b>68</b><span>Hersteller in der Library</span></li>
       <li><b>0</b><span>Nutzerlizenzen, Konten oder Tracker</span></li>
     </ul>
-    <p class="src">Stand der Daten: Library-Repository, 31.12.2026.</p>
+    <p class="src">Stand der Daten: Library-Repository, 01.01.2027.</p>
   </div>
 </section>
 
-<!-- 3 · Plattform: Library und Software -->
-<section id="plattform" class="flowsec" aria-labelledby="pf-h">
+<!-- 3 · Hauptwerkzeug Vision -->
+<section id="vision" class="flowsec" aria-labelledby="vi-h">
   <div class="wrap">
-    <p class="eyebrow">Die Plattform</p>
-    <h2 id="pf-h">Zwei offene Säulen. Alles andere baut darauf auf.</h2>
-    <p class="sub">Die Gerätedatenbank liefert die Daten, die Verleihsoftware führt sie im Betrieb zusammen. Beide sind offen gedacht: Du kannst die Daten verwenden, alles auf eigenen Servern betreiben und mitentwickeln.</p>
-
-    <div class="stack">
-      <article class="layer lib" id="library">
-        <div class="img"><img src="assets/img/library-katalog.webp" width="2880" height="1800" loading="lazy" alt="Suche nach „Teranex“ in der Stagecraft Library: links Ordner und Filter nach Kategorie, Einbau, Hersteller und Maßen, rechts 16 Treffer mit Einbausystem, Größe, Tiefe, Preis und Prüfstatus."></div>
+    <p class="eyebrow">Hauptwerkzeug 1</p>
+    <h2 id="vi-h">Vision: die ganze Technik in einem Plan</h2>
+    <p class="sub">Für jede Aufgabe gibt es ein eigenes Werkzeug. Jedes öffnet sich für sich allein, und was du damit baust, setzt du in dein Design ein. Alles läuft im Browser, deine Pläne bleiben auf deinem Gerät.</p>
+    <div class="vtools">
+      <a class="vt" href="https://vision.stagecraft.solutions/?start=traversen">
+        <div class="img"><img src="assets/img/vision-traversen.webp" width="1320" height="825" loading="lazy" alt="Bühnendach aus schwarzen Traversen mit vier Stützen in Vision."></div>
         <div class="body">
-          <p class="role">Säule 1 · Öffentliche Library</p>
-          <h3>Stagecraft Library</h3>
-          <div class="tags"><span class="tag live">Live</span><span class="tag">Offene Daten</span><span class="tag">JSON-API</span><span class="tag">Offline</span></div>
-          <p>Offene Artikeldatenbank für Veranstaltungstechnik: 604 Artikel und 145 maßstäbliche Ansichten. Jeder kann Geräte ergänzen und korrigieren.</p>
-          <p>Neben Maßen und Gewicht stehen dort Anschlüsse je Geräteseite, Steckgesichter und 3D-Modelle. So können Planungswerkzeuge Rackbelegung, Verkabelung und 3D-Planung selbst ableiten. Abrufbar über <code>library.stagecraft.solutions</code> oder als geklonter Ordner, ganz ohne Internet.</p>
-          <div class="links"><a href="https://library.stagecraft.solutions/">Library öffnen</a><a href="https://github.com/StagecraftSolutions/Library" rel="noopener">Quellcode</a><a href="#offen">Daten abrufen</a></div>
+          <h3>Traversen</h3>
+          <p>Strecken, Ecken und Stützen rasten aneinander ein. Vision vergleicht Lasten mit den Herstellerangaben und sagt, wo Angaben fehlen.</p>
+          <span class="go">Ausprobieren</span>
         </div>
-      </article>
+      </a>
+      <a class="vt" href="https://vision.stagecraft.solutions/?start=line-array">
+        <div class="img"><img src="assets/img/vision-line-array.webp" width="1320" height="825" loading="lazy" alt="Line-Array in Vision: sechs Elemente mit Winkeln, daneben die Pegelverteilung im Publikum als Farbkarte."></div>
+        <div class="body">
+          <h3>Line-Array mit Schallberechnung <span class="tag dev">Vorschau</span></h3>
+          <p>Lochposition und Winkel einstellen und sehen, wo der Schall im Publikum ankommt. Die Aufbauanleitung entsteht dabei.</p>
+          <span class="go">Ausprobieren</span>
+        </div>
+      </a>
+      <a class="vt" href="https://vision.stagecraft.solutions/?start=buehne">
+        <div class="img"><img src="assets/img/vision-buehne.webp" width="1320" height="825" loading="lazy" alt="Bühne aus zwölf Podesten von oben mit Maßen, Geländer und Treppe in Vision."></div>
+        <div class="body">
+          <h3>Bühne aus Podesten</h3>
+          <p>Podeste von oben legen, Geländer und Treppe ansetzen. Füße und Verbinder zählt Vision mit.</p>
+          <span class="go">Ausprobieren</span>
+        </div>
+      </a>
+      <a class="vt" href="https://vision.stagecraft.solutions/?start=rack">
+        <div class="img"><img src="assets/img/vision-rack.webp" width="1320" height="825" loading="lazy" alt="Vorderansicht eines bestückten Racks mit Stagebox, Switch und Stromverteiler in Vision."></div>
+        <div class="body">
+          <h3>Rack</h3>
+          <p>Geräte nach Höheneinheiten einbauen und verkabeln. Stückliste und Bauanleitung kommen dazu.</p>
+          <span class="go">Ausprobieren</span>
+        </div>
+      </a>
+      <a class="vt" href="https://vision.stagecraft.solutions/?start=rackblende">
+        <div class="img"><img src="assets/img/vision-rackblende.webp" width="1320" height="825" loading="lazy" alt="Rackblende mit CEE-Stecker und vier Stromausgängen in Vision."></div>
+        <div class="body">
+          <h3>Rackblende</h3>
+          <p>Stecker und Beschriftung anordnen, dann die Bohrschablone als PDF oder DXF ausgeben.</p>
+          <span class="go">Ausprobieren</span>
+        </div>
+      </a>
+      <a class="vt" href="https://vision.stagecraft.solutions/?start=venue">
+        <div class="img"><img src="assets/img/vision-venue.webp" width="1320" height="825" loading="lazy" alt="Venue in Vision: Saal mit Bühne und daneben das Foyer als Räume."></div>
+        <div class="body">
+          <h3>Venue</h3>
+          <p>Saal, Foyer und Nebenräume nach Maß anlegen und in jedem Raum einzeln planen.</p>
+          <span class="go">Ausprobieren</span>
+        </div>
+      </a>
+    </div>
 
-      <div class="libshots">
-        <figure>
-          <div class="img"><img src="assets/img/library-ansicht.webp" width="1716" height="1072" loading="lazy" alt="Artikel Shure Axient Digital AD4D in der Library: maßstäbliche Vorder- und Rückansicht mit allen Anschlüssen, darunter Einbau in die 19″-Rackschiene."></div>
-          <figcaption><b>Vorder- und Rückansicht</b> Maßstäblich in mm, mit der Position jedes Anschlusses.</figcaption>
-        </figure>
-        <figure>
-          <div class="img"><img src="assets/img/library-3d.webp" width="1468" height="918" loading="lazy" alt="ProCase QSD-Rack in der Library als drehbares 3D-Modell mit Rollen und Rackschienen."></div>
-          <figcaption><b>3D-Ansicht</b> Racks, Geräte und Zubehör im Browser drehen, Cases mit Höhe, Rollen und hinterer Schiene.</figcaption>
-        </figure>
+    <article class="layer live">
+      <div class="img"><img src="assets/img/vision-design.webp" width="1320" height="825" loading="lazy" alt="Ganzes Design in Vision: Bühne mit Traversendach, Line-Arrays, Subwoofern, Licht und Treppe."></div>
+      <div class="body">
+        <p class="role">Alles zusammen</p>
+        <h3>Ganzes Design mit Live-Ansicht</h3>
+        <div class="tags"><span class="tag live">Im Browser nutzbar</span><span class="tag dev">In Entwicklung</span></div>
+        <p>Bühne, Traversen, Licht, Ton und Racks stehen in einem Plan. Die Materialliste zählt mit, gespiegelte Seiten ändern sich gemeinsam, und die Live-Ansicht zeigt Licht, Nebel und Flammen.</p>
+        <p>Geplant sind Kabelwege, gemessene Lautsprecherdaten (GLL) und Lampendaten (GDTF). Auch die Verbindung zu StageCraft ist geplant: Dann kommt das Material aus dem Plan direkt ins Projekt.</p>
+        <div class="links"><a href="https://vision.stagecraft.solutions/?start=buehne_l">Beispielbühne öffnen</a><a href="/doku/vision/">Anleitung</a><a href="https://github.com/StagecraftSolutions/vision" rel="noopener">Quellcode</a></div>
       </div>
+    </article>
+    <p class="hint">Vision ist ein Planungswerkzeug und ersetzt keinen Standsicherheitsnachweis. Die Schallberechnung ist eine vereinfachte Vorschau aus Datenblattwerten.</p>
+  </div>
+</section>
 
-      <div class="band" aria-hidden="true"><span>liefert die Daten für</span></div>
-
-      <article class="layer erp" id="erp">
+<!-- 4 · Hauptwerkzeug StageCraft -->
+<section id="erp" aria-labelledby="erp-h">
+  <div class="wrap">
+    <p class="eyebrow">Hauptwerkzeug 2</p>
+    <h2 id="erp-h">StageCraft: der Planer für Projekte und Verleih</h2>
+    <p class="sub">StageCraft sagt dir, welches Material und welche Leute wann frei sind, und führt das Projekt bis zur Rechnung.</p>
+    <div class="stack">
+      <article class="layer erp">
         <div class="img"><img src="assets/img/stagecraft-projekte.webp" width="1800" height="1125" loading="lazy" alt="StageCraft Verleihsoftware: Projektliste mit Status, Zeitraum, Fortschritt je Bereich und Nettobetrag, mit erfundenen Beispieldaten."></div>
         <div class="body">
-          <p class="role">Säule 2 · Verleihsoftware</p>
-          <h3>StageCraft Verleihsoftware</h3>
+          <p class="role">Projekte und Verleih</p>
+          <h3>Vom Angebot bis zur Rechnung</h3>
           <div class="tags"><span class="tag dev">In Entwicklung</span><span class="tag">Eigener Server</span><span class="tag">Schnittstellen</span><span class="tag">Erweiterbar</span></div>
-          <p>Vermietsoftware für Veranstaltungstechnik: Kontakte, Projekte, Angebote, Material und Lager, Crew, Fuhrpark, Werkstatt, Rechnungen. Mit Verfügbarkeit und Engpass-Warnung, E-Rechnung (XRechnung) und DATEV-Export. Ohne Lizenzkosten pro Nutzer, auf eigenem Server.</p>
+          <p>Kontakte, Projekte, Angebote, Material und Lager, Crew, Fuhrpark, Werkstatt, Rechnungen. Mit Verfügbarkeit und Engpass-Warnung, E-Rechnung (XRechnung) und DATEV-Export. Ohne Lizenzkosten pro Nutzer, auf eigenem Server.</p>
           <p>Weitere Werkzeuge lassen sich als Erweiterung anbinden. Sie tauschen Daten mit StageCraft aus und zeigen eigene Seiten im Projekt oder am Artikel. Die Grundlage dafür steht.</p>
           <p class="note">Pilotbetrieb in Vorbereitung. Der Quellcode wird mit dem Pilotbetrieb veröffentlicht, geplant unter der Open-Source-Lizenz AGPL-3.0.</p>
         </div>
@@ -368,17 +431,49 @@ footer{padding:48px 0 40px}
           <figcaption><b>Finanzen</b> Umsatz, Deckungsbeitrag und offene Beträge je Projekt.</figcaption>
         </figure>
       </div>
-
     </div>
   </div>
 </section>
 
-<!-- 4 · Werkzeuge auf der Plattform -->
+<!-- 5 · Library als Grundlage -->
+<section id="library" class="flowsec" aria-labelledby="lib-h">
+  <div class="wrap">
+    <p class="eyebrow">Die Grundlage</p>
+    <h2 id="lib-h">Library: die Gerätedaten hinter beiden Werkzeugen</h2>
+    <p class="sub">Vision liest Maße, Gewichte, Anschlüsse und 3D-Modelle direkt aus der Library. Artikel in StageCraft lassen sich mit ihr verknüpfen. Du kannst die Daten auch in eigenen Programmen verwenden.</p>
+    <div class="stack">
+      <article class="layer lib">
+        <div class="img"><img src="assets/img/library-katalog.webp" width="2880" height="1800" loading="lazy" alt="Suche nach „Teranex“ in der Stagecraft Library: links Ordner und Filter nach Kategorie, Einbau, Hersteller und Maßen, rechts 16 Treffer mit Einbausystem, Größe, Tiefe, Preis und Prüfstatus."></div>
+        <div class="body">
+          <p class="role">Öffentliche Gerätedatenbank</p>
+          <h3>Eine Quelle für alle Maße</h3>
+          <div class="tags"><span class="tag live">Live</span><span class="tag">Offene Daten</span><span class="tag">JSON-API</span><span class="tag">Offline</span></div>
+          <p>Offene Artikeldatenbank für Veranstaltungstechnik: 792 Artikel und 161 maßstäbliche Ansichten. Jeder kann Geräte ergänzen und korrigieren.</p>
+          <p>Neben Maßen und Gewicht stehen dort Anschlüsse je Geräteseite, Steckgesichter und 3D-Modelle. So können Planungswerkzeuge Rackbelegung, Verkabelung und 3D-Planung selbst ableiten. Abrufbar über <code>library.stagecraft.solutions</code> oder als geklonter Ordner, ganz ohne Internet.</p>
+          <div class="links"><a href="https://library.stagecraft.solutions/">Library öffnen</a><a href="https://github.com/StagecraftSolutions/Library" rel="noopener">Quellcode</a><a href="#offen">Daten abrufen</a></div>
+        </div>
+      </article>
+
+      <div class="libshots">
+        <figure>
+          <div class="img"><img src="assets/img/library-ansicht.webp" width="1716" height="1072" loading="lazy" alt="Artikel Shure Axient Digital AD4D in der Library: maßstäbliche Vorder- und Rückansicht mit allen Anschlüssen, darunter Einbau in die 19″-Rackschiene."></div>
+          <figcaption><b>Vorder- und Rückansicht</b> Maßstäblich in mm, mit der Position jedes Anschlusses.</figcaption>
+        </figure>
+        <figure>
+          <div class="img"><img src="assets/img/library-3d.webp" width="1468" height="918" loading="lazy" alt="ProCase QSD-Rack in der Library als drehbares 3D-Modell mit Rollen und Rackschienen."></div>
+          <figcaption><b>3D-Ansicht</b> Racks, Geräte und Zubehör im Browser drehen, Cases mit Höhe, Rollen und hinterer Schiene.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Rack Manufaktur und eigene Werkzeuge -->
 <section id="werkzeuge" aria-labelledby="wz-h">
   <div class="wrap">
-    <p class="eyebrow">Werkzeuge</p>
-    <h2 id="wz-h">Werkzeuge auf der Plattform</h2>
-    <p class="sub">Werkzeuge lesen die Library und lassen sich mit der Verleihsoftware verbinden. Sie sollen auch allein im Browser laufen, ohne Verleihsoftware und ohne Konto. Die Rack Manufaktur gibt es heute, Vision wächst gerade.</p>
+    <p class="eyebrow">Einzelwerkzeug</p>
+    <h2 id="wz-h">Nur ein Rack? Die Rack Manufaktur.</h2>
+    <p class="sub">Der Konfigurator für 19″-Racks läuft weiter für sich allein. Seine Projekte lassen sich auch in Vision laden, das Original bleibt dabei unverändert.</p>
     <div class="tools">
       <article class="tool featured">
         <div class="img"><img src="assets/img/rack-3d-schublade.webp" width="1800" height="1125" loading="lazy" alt="Rack Manufaktur in 3D: ProCase-Rack mit geöffneter Schublade, darin eine Einlage mit Handsendern, Taschensendern und Akkus."></div>
@@ -388,17 +483,6 @@ footer{padding:48px 0 40px}
           <p>Konfigurator für 19″-Rack-Cases: bestücken, in 3D ansehen, verkabeln, prüfen, Stückliste, Bestellung, Bohrplan.</p>
           <p class="erp-hint"><b>Mit StageCraft:</b> Ein geplantes Rack wird als Set mit seinem Inhalt in StageCraft geladen und dort gebucht, gepackt und abgerechnet. <i>Geplant.</i></p>
           <div class="links"><a href="https://rack.stagecraft.solutions/">Rack konfigurieren</a><a href="#pruefungen">Prüfungen</a><a href="https://github.com/StagecraftSolutions/Rackmanufactur" rel="noopener">Quellcode</a></div>
-        </div>
-      </article>
-      <article class="tool featured">
-        <div class="img"><img src="assets/img/vision.webp" width="1440" height="1212" loading="lazy" alt="Vision: Bühne aus zwölf Podesten mit Traversenbogen und vier Scheinwerfern in 3D, rechts die Materialliste."></div>
-        <div class="body">
-          <h3>Vision: Bühnenplaner und Kabelwege</h3>
-          <div class="tags"><span class="tag dev">In Entwicklung</span></div>
-          <p>Bühne aus Podesten, Traversen und Lampen in 3D planen. Die Teile rasten ein, die Materialliste zählt mit.</p>
-          <p>Als Nächstes: Kabelwege im Plan zeichnen und die Längen daraus berechnen. Später Live-Vorschau mit Art-Net.</p>
-          <p class="erp-hint"><b>Mit StageCraft:</b> Material und Plan bleiben gleich. <i>Geplant.</i></p>
-          <div class="links"><a href="https://vision.stagecraft.solutions/">Vision ansehen</a><a href="https://github.com/StagecraftSolutions/vision" rel="noopener">Quellcode</a></div>
         </div>
       </article>
       <article class="tool more">
@@ -429,7 +513,7 @@ footer{padding:48px 0 40px}
   </div>
 </section>
 
-<!-- 5 · Prüfungen der Rack Manufaktur -->
+<!-- 7 · Prüfungen der Rack Manufaktur -->
 <section id="pruefungen" aria-labelledby="pr-h">
   <div class="wrap">
     <div class="checks-head">
@@ -496,7 +580,7 @@ footer{padding:48px 0 40px}
   </div>
 </section>
 
-<!-- 6 · Offene Daten / Mitmachen -->
+<!-- 8 · Offene Daten / Mitmachen -->
 <section id="offen" aria-labelledby="of-h">
   <div class="wrap">
     <p class="eyebrow">Offene Daten</p>
@@ -529,14 +613,14 @@ footer{padding:48px 0 40px}
       </div>
     </div>
     <div class="repos">
+      <a class="repo" href="https://github.com/StagecraftSolutions/vision" rel="noopener"><b>StagecraftSolutions/vision</b><span>Planung in 3D, TypeScript und three.js</span></a>
       <a class="repo" href="https://github.com/StagecraftSolutions/Library" rel="noopener"><b>StagecraftSolutions/Library</b><span>Artikeldaten, Ansichten, Schema, API-Build</span></a>
       <a class="repo" href="https://github.com/StagecraftSolutions/Rackmanufactur" rel="noopener"><b>StagecraftSolutions/Rackmanufactur</b><span>Konfigurator, eine HTML-Datei ohne Build</span></a>
-      <a class="repo" href="https://github.com/StagecraftSolutions" rel="noopener"><b>github.com/StagecraftSolutions</b><span>Alle öffentlichen Repositories</span></a>
     </div>
   </div>
 </section>
 
-<!-- 7 · FAQ -->
+<!-- 9 · FAQ -->
 <section id="faq" aria-labelledby="faq-h">
   <div class="wrap">
     <p class="eyebrow">Fragen</p>
@@ -544,11 +628,11 @@ footer{padding:48px 0 40px}
     <div class="faq">
       <div>
         <h3>Was kostet es?</h3>
-        <p>Library und Rack Manufaktur sind kostenlos. Es gibt kein Konto, keine Werbung und kein Tracking. StageCraft wird ohne Nutzerlizenzen auf eigener Hardware betrieben.</p>
+        <p>Vision, Library und Rack Manufaktur sind kostenlos. Es gibt kein Konto, keine Werbung und kein Tracking. StageCraft wird ohne Nutzerlizenzen auf eigener Hardware betrieben.</p>
       </div>
       <div>
         <h3>Wer steckt dahinter?</h3>
-        <p>Stagecraft Solutions aus Chemnitz, vertreten durch Marcel Seerig, betreibt die Library und die Rack Manufaktur. StageCraft entwickelt <a href="https://161hz.de" rel="noopener">161hz.de</a>. Fragen an <a href="mailto:info@stagecraft.solutions">info@stagecraft.solutions</a>.</p>
+        <p>Stagecraft Solutions aus Chemnitz, vertreten durch Marcel Seerig, betreibt Vision, die Library und die Rack Manufaktur. StageCraft entwickelt <a href="https://161hz.de" rel="noopener">161hz.de</a>. Fragen an <a href="mailto:info@stagecraft.solutions">info@stagecraft.solutions</a>.</p>
       </div>
       <div>
         <h3>Kann ich eigene Geräte ergänzen?</h3>
@@ -556,11 +640,15 @@ footer{padding:48px 0 40px}
       </div>
       <div>
         <h3>Läuft es offline?</h3>
-        <p>Der Konfigurator speichert den letzten Stand der Library im Browser. Nur der erste Start braucht eine Verbindung. Jedes Projekt enthält die Daten, die es nutzt, und öffnet sich auch offline. Ganz ohne Internet liest er einen geklonten Library-Ordner.</p>
+        <p>Die Rack Manufaktur speichert den letzten Stand der Library im Browser. Nur der erste Start braucht eine Verbindung. Jedes Projekt enthält die Daten, die es nutzt, und öffnet sich auch offline. Ganz ohne Internet liest er einen geklonten Library-Ordner.</p>
       </div>
       <div>
-        <h3>Brauche ich die Verleihsoftware für die Werkzeuge?</h3>
-        <p>Nein. Die Werkzeuge sind dafür gedacht, allein im Browser zu laufen. StageCraft ist der Ort, an dem alles zusammenläuft: Ein geplantes Rack soll dort zum Set werden, eine Bühne oder ein Raumplan zum Material im Projekt. Diese Anbindungen sind geplant.</p>
+        <h3>Brauche ich StageCraft, um Vision zu nutzen?</h3>
+        <p>Nein. Vision läuft allein im Browser, ohne Installation und ohne Konto. Geplant ist die Verbindung zu StageCraft: Ein Rack wird dort zum Set, eine Bühne zum Material im Projekt.</p>
+      </div>
+      <div>
+        <h3>Rechnet Vision die Statik?</h3>
+        <p>Nein. Vision vergleicht Lasten mit den Herstellerangaben und zeigt, wo Angaben fehlen. Das hilft beim Planen, ersetzt aber keinen Standsicherheitsnachweis.</p>
       </div>
       <div>
         <h3>Kann ich die Software erweitern?</h3>
@@ -568,7 +656,7 @@ footer{padding:48px 0 40px}
       </div>
       <div>
         <h3>Kann ich das selbst hosten?</h3>
-        <p>Ja. Library und Rack Manufaktur sind statische Seiten ohne Build-Schritt, jeder Webserver reicht. Eigene Impressums- und Datenschutzseiten musst du ersetzen. StageCraft läuft als Docker-Compose-Stack.</p>
+        <p>Ja. Library und Rack Manufaktur sind statische Seiten ohne Build-Schritt, jeder Webserver reicht. Vision und StageCraft laufen mit Docker Compose. Eigene Impressums- und Datenschutzseiten musst du ersetzen.</p>
       </div>
       <div>
         <h3>Wie genau sind die Daten?</h3>
@@ -576,7 +664,7 @@ footer{padding:48px 0 40px}
       </div>
       <div>
         <h3>Unter welcher Lizenz steht das?</h3>
-        <p>Rack Manufaktur steht unter MIT. Für die Library-Daten ist noch keine Lizenz festgelegt. Für StageCraft ist AGPL-3.0 geplant.</p>
+        <p>Rack Manufaktur steht unter MIT. Für Vision und die Library-Daten ist noch keine Lizenz festgelegt. Für StageCraft ist AGPL-3.0 geplant.</p>
       </div>
       <div>
         <h3>Gibt es Verbindungen zu Herstellern?</h3>
@@ -588,19 +676,20 @@ footer{padding:48px 0 40px}
 
 </main>
 
-<!-- 8 · Footer -->
+<!-- 10 · Footer -->
 <footer>
   <div class="wrap">
     <div class="foot">
       <div>
         <a class="logo" href="./"><svg class="mark" viewBox="0 0 362 370" aria-hidden="true"><defs><linearGradient id="mk2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#08BFFF"/><stop offset="1" stop-color="#0757FF"/></linearGradient></defs><g fill="url(#mk2)"><path d="M18 105 L344 0 L344 91 Q344 110 326 117 L18 216 Z"/><path d="M18 278 L270 202 Q296 194 270 181 L151 150 L344 169 L344 244 Q344 266 323 273 L18 370 Z"/></g></svg>Stagecraft <small>Solutions</small></a>
-        <p>Die Open-Source-Plattform für Veranstaltungstechnik: eine öffentliche Library, eine Verleihsoftware für Veranstaltungstechnik und Werkzeuge wie die Rack Manufaktur.</p>
+        <p>Offene Software für Veranstaltungstechnik: Vision für die Planung in 3D, StageCraft für Projekte und Verleih, die Library als gemeinsame Datenbasis.</p>
       </div>
       <div>
         <h4>Plattform</h4>
         <ul>
+          <li><a href="https://vision.stagecraft.solutions/">Vision</a></li>
+          <li><a href="#erp">StageCraft</a></li>
           <li><a href="https://library.stagecraft.solutions/">Library</a></li>
-          <li><a href="#erp">StageCraft Verleihsoftware</a></li>
           <li><a href="/doku/">Dokumentation</a></li>
           <li><a href="https://rack.stagecraft.solutions/">Rack Manufaktur</a></li>
         </ul>
@@ -609,6 +698,7 @@ footer{padding:48px 0 40px}
         <h4>Quellcode</h4>
         <ul>
           <li><a href="https://github.com/StagecraftSolutions" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/StagecraftSolutions/vision" rel="noopener">Vision</a></li>
           <li><a href="https://github.com/StagecraftSolutions/Library" rel="noopener">Library</a></li>
           <li><a href="https://github.com/StagecraftSolutions/Rackmanufactur" rel="noopener">Rack Manufaktur</a></li>
         </ul>
