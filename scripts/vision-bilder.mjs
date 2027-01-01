@@ -43,6 +43,11 @@ const SHOTS = [
     await p.locator("#left").getByText("Design", { exact: true }).click(); await p.locator("#plane-add").click(); await p.locator("#new-axis-y").click(); await p.waitForTimeout(300);
     await turn('^="r:"'); await turn('$=":licht"'); await turn('^="t:"'); const lamps = p.locator('.tree [data-node^="i:"] .tr-open');
     await lamps.first().click(); await lamps.last().click({ modifiers: ["Shift"] }); await arrange(p, "pair"); await p.locator('.tree [data-node^="p:"] .tr-open').last().click(); await p.getByRole("button", { name: "Nicht jetzt" }).click({ timeout: 2000 }).catch(() => {}); await p.mouse.move(560, 330); for (let k = 0; k < 4; k++) await p.mouse.wheel(0, -200); } },
+  // Oval und Pfad (Vision v0.16.0): Bässe im Oval, Bässe an einem gezeichneten Pfad
+  { name: "oval", start: "buehne_m", tun: async (p) => { await p.getByRole("button", { name: "Nicht jetzt" }).click({ timeout: 2000 }).catch(() => {}); await p.mouse.click(533, 640); await arrange(p, "oval"); const z = p.locator("#twin").getByLabel("Vorn/hinten"); await z.fill("4300"); await z.press("Enter"); await p.mouse.move(700, 500); for (let k = 0; k < 2; k++) await p.mouse.wheel(0, 200); } },
+  { name: "pfad", start: "buehne_m", tun: async (p) => {
+    await p.getByRole("button", { name: "Nicht jetzt" }).click({ timeout: 2000 }).catch(() => {}); await p.locator("#plane-add").click(); await p.locator("#new-path").click(); for (const [x, y] of [[340, 640], [430, 760], [700, 815], [960, 800]]) { await p.mouse.move(x, y); await p.waitForTimeout(100); await p.mouse.click(x, y); }
+    await p.locator("#trace-done").click(); await p.locator("#path-smooth").check(); await p.mouse.click(533, 640); await arrange(p, "path"); await p.locator('[id^="arrange-at-"]').first().click(); await p.waitForTimeout(400); await p.locator("#path-edit").click(); await p.mouse.move(700, 500); await p.mouse.wheel(0, 200); } },
 ].filter((s) => !only.length || only.includes(s.name));
 
 const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: "localhost,127.0.0.1" } : undefined;
