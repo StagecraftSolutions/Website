@@ -32,11 +32,11 @@ const SHOTS = [
   { name: "effekte", start: "beispiel_effekte", tun: fit },
   // Anordnen (Vision v0.15.0): Scheinwerfer am Gurt, Bässe im Kreis, Podeste am gezeichneten Pfad
   { name: "anordnen", start: "buehne_m", tun: async (p) => { await p.mouse.click(720, 388); await arrange(p, "rail"); await p.mouse.move(700, 333); await p.mouse.click(700, 333); await p.waitForTimeout(500); } },
-  { name: "anordnen-kreis", start: "buehne_m", tun: async (p) => { await p.mouse.click(533, 640); await arrange(p, "circle"); const z = p.locator("#twin").getByLabel("Vorn/hinten"); await z.fill("3900"); await z.press("Enter"); await p.mouse.move(700, 500); await p.mouse.wheel(0, 300); } },
+  { name: "anordnen-kreis", start: "buehne_m", tun: async (p) => { await p.mouse.click(533, 640); await arrange(p, "circle"); await p.mouse.move(470, 760); await p.mouse.click(470, 760); await p.mouse.move(590, 775, { steps: 4 }); await p.mouse.click(590, 775); await p.waitForTimeout(500); await p.mouse.move(700, 500); await p.mouse.wheel(0, 300); } },
   { name: "anordnen-pfad", start: "buehne", tun: async (p) => {
     await p.locator("#deck-w").fill("2"); await p.locator("#deck-d").fill("1"); await p.locator("#deck-fill").click(); await p.getByRole("button", { name: "Auswählen", exact: true }).click();
     const b = await p.locator("[data-deck]").first().boundingBox(); await p.mouse.click(b.x + 20, b.y + 20); await arrange(p, "path"); await p.mouse.move(710, 440); for (let k = 0; k < 6; k++) await p.mouse.wheel(0, 100);
-    for (const [x, y] of [[330, 420], [700, 690], [1080, 420]]) await p.mouse.click(x, y); await p.getByRole("button", { name: "Rund", exact: true }).click(); await p.locator("#trace-done").click(); const n = p.locator("#twin").getByLabel("Anzahl"); await n.fill("3"); await n.press("Enter"); } },
+    for (const [x, y] of [[330, 420], [700, 690], [1080, 420]]) await p.mouse.click(x, y); await p.getByRole("button", { name: "Kurve", exact: true }).click(); await p.locator("#trace-done").click(); const n = p.locator("#twin").getByLabel("Anzahl"); await n.fill("3"); await n.press("Enter"); } },
   // Baum (Vision v0.16.0): Räume, eine Ebene und eine Achse, zwei Scheinwerfer symmetrisch
   { name: "baum", start: "venue-saal", tun: async (p) => {
     const turn = (end) => p.locator(`.tree [data-node${end}] .pk-turn`).first().click();
@@ -44,10 +44,14 @@ const SHOTS = [
     await turn('^="r:"'); await turn('$=":licht"'); await turn('^="t:"'); const lamps = p.locator('.tree [data-node^="i:"] .tr-open');
     await lamps.first().click(); await lamps.last().click({ modifiers: ["Shift"] }); await arrange(p, "pair"); await p.locator('.tree [data-node^="p:"] .tr-open').last().click(); await p.getByRole("button", { name: "Nicht jetzt" }).click({ timeout: 2000 }).catch(() => {}); await p.mouse.move(560, 330); for (let k = 0; k < 4; k++) await p.mouse.wheel(0, -200); } },
   // Oval und Pfad (Vision v0.16.0): Bässe im Oval, Bässe an einem gezeichneten Pfad
-  { name: "oval", start: "buehne_m", tun: async (p) => { await p.getByRole("button", { name: "Nicht jetzt" }).click({ timeout: 2000 }).catch(() => {}); await p.mouse.click(533, 640); await arrange(p, "oval"); const z = p.locator("#twin").getByLabel("Vorn/hinten"); await z.fill("4300"); await z.press("Enter"); await p.mouse.move(700, 500); for (let k = 0; k < 2; k++) await p.mouse.wheel(0, 200); } },
+  { name: "oval", start: "buehne_m", tun: async (p) => { await p.getByRole("button", { name: "Nicht jetzt" }).click({ timeout: 2000 }).catch(() => {}); await p.mouse.click(533, 640); await arrange(p, "oval"); await p.mouse.move(470, 760); await p.mouse.click(470, 760); await p.mouse.move(580, 772, { steps: 4 }); await p.mouse.click(580, 772); await p.waitForTimeout(500); await p.mouse.move(700, 500); for (let k = 0; k < 2; k++) await p.mouse.wheel(0, 200); } },
   { name: "pfad", start: "buehne_m", tun: async (p) => {
     await p.getByRole("button", { name: "Nicht jetzt" }).click({ timeout: 2000 }).catch(() => {}); await p.locator("#plane-add").click(); await p.locator("#new-path").click(); for (const [x, y] of [[340, 640], [430, 760], [700, 815], [960, 800]]) { await p.mouse.move(x, y); await p.waitForTimeout(100); await p.mouse.click(x, y); }
     await p.locator("#trace-done").click(); await p.locator("#path-smooth").check(); await p.mouse.click(533, 640); await arrange(p, "path"); await p.locator('[id^="arrange-at-"]').first().click(); await p.waitForTimeout(400); await p.locator("#path-edit").click(); await p.mouse.move(700, 500); await p.mouse.wheel(0, 200); } },
+  // Griffe und Maße: gerade Strecken und angesetzte Bögen
+  { name: "bogen", start: "buehne_m", tun: async (p) => {
+    await p.getByRole("button", { name: "Nicht jetzt" }).click({ timeout: 2000 }).catch(() => {}); await p.locator("#plane-add").click(); await p.locator("#new-path").click(); const go = async (x, y) => { await p.mouse.move(x, y, { steps: 3 }); await p.waitForTimeout(150); await p.mouse.click(x, y); }, piece = (name) => p.getByRole("button", { name, exact: true }).click();
+    await go(330, 640); await go(430, 760); await piece("Bogen"); await go(640, 810); await piece("Gerade"); await go(900, 790); await p.locator("#trace-done").click(); await p.mouse.move(700, 500); await p.mouse.wheel(0, 200); } },
 ].filter((s) => !only.length || only.includes(s.name));
 
 const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: "localhost,127.0.0.1" } : undefined;
