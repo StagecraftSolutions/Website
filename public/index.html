@@ -199,6 +199,10 @@ figcaption{font-size:13px;color:var(--faint);margin-top:10px}
 .vt .go{margin-top:auto;color:var(--accent);font-weight:600;font-size:15px}
 .vt:hover .go{text-decoration:underline;text-underline-offset:3px}
 .layer.live .img img{object-position:center}
+.joint{margin-top:56px}
+.joint h3{font-size:28px;margin-bottom:12px}
+.joint .sub{margin-bottom:24px}
+.joint a,.layer.live p a{color:var(--accent);text-underline-offset:3px}
 .hint{font-size:13.5px;color:var(--faint);margin:14px 0 0;max-width:760px}
 @media (max-width:960px){.vtools{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.vtools{grid-template-columns:1fr}}
@@ -386,7 +390,7 @@ footer{padding:48px 0 40px}
         <h3>Ganzes Design mit Live-Ansicht</h3>
         <div class="tags"><span class="tag live">Im Browser nutzbar</span><span class="tag dev">In Entwicklung</span></div>
         <p>Bühne, Traversen, Licht, Ton und Racks stehen in einem Design. Die Materialliste zählt mit, gespiegelte Seiten ändern sich gemeinsam, und die Live-Ansicht zeigt Licht, Nebel und Flammen.</p>
-        <p>Lampendaten aus GDTF-Dateien und der Austausch per MVR gehen schon. Geplant sind Kabelwege und gemessene Lautsprecherdaten (GLL). Auch die Verbindung zu Plan ist vorgesehen: Dann kommt das Material aus Vision direkt ins Projekt.</p>
+        <p>Lampendaten aus GDTF-Dateien und der Austausch per MVR gehen schon. Geplant sind Kabelwege und gemessene Lautsprecherdaten (GLL). Mit <a href="#verbindung">Plan verbunden</a> gleicht Vision das Material mit dem Projekt ab.</p>
         <div class="links"><a href="https://vision.stagecraft.solutions/?start=buehne_l">Beispielbühne öffnen</a><a href="/doku/vision/">Anleitung</a><a href="https://github.com/StagecraftSolutions/vision" rel="noopener">Quellcode</a></div>
       </div>
     </article>
@@ -432,6 +436,25 @@ footer{padding:48px 0 40px}
           <figcaption><b>Finanzen</b> Umsatz, Deckungsbeitrag und offene Beträge je Projekt.</figcaption>
         </figure>
       </div>
+    </div>
+    <div class="joint" id="verbindung">
+      <h3>Vision und Plan verbinden</h3>
+      <p class="sub">Die Materialliste in Plan sagt, was und wie viel. Der Entwurf in Vision sagt, wo es steht. Mengen gleichen sich in beide Richtungen ab, Preise ändern sich nie von selbst.</p>
+      <div class="libshots three">
+        <figure>
+          <div class="img"><img src="assets/img/vision-plan-projekt.webp" width="1800" height="1125" loading="lazy" alt="Vision als Reiter im Projekt: links noch nicht zugeordnetes Material, rechts eine Abweichung von der Materialliste."></div>
+          <figcaption><b>Im Projekt planen</b> Vision öffnet sich als Reiter im Projekt und zeigt, was noch keinen Platz hat oder nicht frei ist.</figcaption>
+        </figure>
+        <figure>
+          <div class="img"><img src="assets/img/vision-plan-raum.webp" width="1800" height="1125" loading="lazy" alt="Saal einer Location als 3D-Modell in Vision, darin die geplante Bühne."></div>
+          <figcaption><b>Räume der Location</b> Maße, 3D-Modell und Flugpunkte sind beim nächsten Projekt am selben Ort schon da.</figcaption>
+        </figure>
+        <figure>
+          <div class="img"><img src="assets/img/vision-plan-set.webp" width="1800" height="1125" loading="lazy" alt="Eine Bühne als Set in Vision: rechts die Abweichung vom Inhalt und die Wahl beim Preis."></div>
+          <figcaption><b>Sets aufbauen</b> Ein Set einmal in 3D aufbauen und in Projekten als Ganzes setzen.</figcaption>
+        </figure>
+      </div>
+      <p class="hint">Die Verbindung braucht Plan und das Vision-Plugin auf dem eigenen Server. <a href="/doku/vision/mit-plan/">Anleitung zum Einrichten</a>. Alle Daten in den Bildern sind erfunden.</p>
     </div>
   </div>
 </section>
@@ -649,7 +672,7 @@ footer{padding:48px 0 40px}
       </div>
       <div>
         <h3>Brauche ich Plan, um Vision zu nutzen?</h3>
-        <p>Nein. Vision läuft allein im Browser, ohne Installation und ohne Konto. Vorgesehen ist die Verbindung zu Plan: Ein Rack wird dort zum Set, eine Bühne zum Material im Projekt.</p>
+        <p>Nein. Vision läuft allein im Browser, ohne Installation und ohne Konto. Wer Plan auf dem eigenen Server betreibt, kann <a href="#verbindung">beide verbinden</a>.</p>
       </div>
       <div>
         <h3>Rechnet Vision die Statik?</h3>
