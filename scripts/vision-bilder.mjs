@@ -14,6 +14,7 @@ let pw; try { pw = createRequire(import.meta.url)("playwright"); } catch { pw = 
 
 // start: Adresse ?start=…, tun: was vor der Aufnahme passiert, web: Ausschnitt für die Webseite [x, y, Breite, Höhe] im Verhältnis 16:10
 const fit = (p) => p.getByRole("button", { name: "Alles zeigen" }).click();
+const plans = async (p, page) => { await p.locator("#view-patch").click(); await p.locator(`#plans-${page}`).click(); };
 const arrange = async (p, way) => { await p.locator("#arrange").click(); await p.locator(`#arrange-${way}`).click(); await p.waitForTimeout(500); };
 // Das Hallenbild (Webseite vision-venue.webp, Doku vision-halle.png) ist ein Ausschnitt aus docs/bilder/venue-halle.png im Repo vision
 const SHOTS = [
@@ -28,7 +29,11 @@ const SHOTS = [
   { name: "rackblende", start: "rackblende-strom", web: [270, 190, 880, 550] },
   { name: "venue", start: "venue-saal", tun: fit },
   { name: "verkabeln", start: "rack-side", tun: async (p) => { await p.getByRole("button", { name: "Verkabeln", exact: true }).click(); } },
-  { name: "patch", start: "buehne_l", tun: async (p) => { await p.getByRole("button", { name: "Patch", exact: true }).click(); } },
+  { name: "patch", start: "buehne_l", tun: async (p) => { await plans(p, "patch"); await p.getByRole("button", { name: "Automatisch patchen" }).click(); await p.waitForTimeout(5000); } },
+  // Pläne (Vision v0.17.0): Vorlagen, Bühnenbauplan im Editor, Line-Array auf schrägem Boden
+  { name: "plaene", start: "buehne_l", tun: async (p) => { await plans(p, "docs"); await p.waitForTimeout(4000); } },
+  { name: "dokument", start: "buehne_m", web: [330, 110, 1096, 685], tun: async (p) => { await plans(p, "docs"); await p.locator('[data-key="d:vorlage-buehne"]').click(); await p.locator("#doc-edit").click(); await p.waitForTimeout(2000); await p.locator('.doc-hit[title="Bühnenbauplan"]').click(); await p.mouse.move(5, 400); } },
+  { name: "line-array-schraege", start: "line-array-6", tun: async (p) => { await p.locator(".arr-floor summary").click(); await p.locator("#floor-add").click(); await p.locator('[data-key="b-0-0"]').fill("12"); await p.keyboard.press("Enter"); await p.locator('[data-key="b-1-1"]').fill("3"); await p.keyboard.press("Enter"); } },
   { name: "effekte", start: "beispiel_effekte", tun: fit },
   // Anordnen (Vision v0.15.0): Scheinwerfer am Gurt, Bässe im Kreis, Podeste am gezeichneten Pfad
   { name: "anordnen", start: "buehne_m", tun: async (p) => { await p.mouse.click(720, 388); await arrange(p, "rail"); await p.mouse.move(700, 333); await p.mouse.click(700, 333); await p.waitForTimeout(500); } },
