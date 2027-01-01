@@ -14,6 +14,7 @@ let pw; try { pw = createRequire(import.meta.url)("playwright"); } catch { pw = 
 
 // start: Adresse ?start=…, tun: was vor der Aufnahme passiert, web: Ausschnitt für die Webseite [x, y, Breite, Höhe] im Verhältnis 16:10
 const fit = (p) => p.getByRole("button", { name: "Alles zeigen" }).click();
+const arrange = async (p, way) => { await p.locator("#arrange").click(); await p.locator(`#arrange-${way}`).click(); await p.waitForTimeout(500); };
 // Das Hallenbild (Webseite vision-venue.webp, Doku vision-halle.png) ist ein Ausschnitt aus docs/bilder/venue-halle.png im Repo vision
 const SHOTS = [
   { name: "start", start: "" },
@@ -29,6 +30,13 @@ const SHOTS = [
   { name: "verkabeln", start: "rack-side", tun: async (p) => { await p.getByRole("button", { name: "Verkabeln", exact: true }).click(); } },
   { name: "patch", start: "buehne_l", tun: async (p) => { await p.getByRole("button", { name: "Patch", exact: true }).click(); } },
   { name: "effekte", start: "beispiel_effekte", tun: fit },
+  // Anordnen (Vision v0.15.0): Scheinwerfer am Gurt, Bässe im Kreis, Podeste am gezeichneten Pfad
+  { name: "anordnen", start: "buehne_m", web: [270, 190, 880, 550], tun: async (p) => { await p.mouse.click(720, 388); await arrange(p, "rail"); await p.mouse.move(700, 333); await p.mouse.click(700, 333); await p.waitForTimeout(500); } },
+  { name: "anordnen-kreis", start: "buehne_m", tun: async (p) => { await p.mouse.click(533, 640); await arrange(p, "circle"); const z = p.locator("#twin").getByLabel("Vorn/hinten"); await z.fill("3900"); await z.press("Enter"); await p.mouse.move(700, 500); await p.mouse.wheel(0, 300); } },
+  { name: "anordnen-pfad", start: "buehne", tun: async (p) => {
+    await p.locator("#deck-w").fill("2"); await p.locator("#deck-d").fill("1"); await p.locator("#deck-fill").click(); await p.getByRole("button", { name: "Auswählen", exact: true }).click();
+    const b = await p.locator("[data-deck]").first().boundingBox(); await p.mouse.click(b.x + 20, b.y + 20); await arrange(p, "path"); await p.mouse.move(710, 440); for (let k = 0; k < 6; k++) await p.mouse.wheel(0, 100);
+    for (const [x, y] of [[330, 420], [700, 690], [1080, 420]]) await p.mouse.click(x, y); await p.getByRole("button", { name: "Rund", exact: true }).click(); await p.locator("#trace-done").click(); const n = p.locator("#twin").getByLabel("Anzahl"); await n.fill("3"); await n.press("Enter"); } },
 ].filter((s) => !only.length || only.includes(s.name));
 
 const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: "localhost,127.0.0.1" } : undefined;
