@@ -37,6 +37,12 @@ const SHOTS = [
     await p.locator("#deck-w").fill("2"); await p.locator("#deck-d").fill("1"); await p.locator("#deck-fill").click(); await p.getByRole("button", { name: "Auswählen", exact: true }).click();
     const b = await p.locator("[data-deck]").first().boundingBox(); await p.mouse.click(b.x + 20, b.y + 20); await arrange(p, "path"); await p.mouse.move(710, 440); for (let k = 0; k < 6; k++) await p.mouse.wheel(0, 100);
     for (const [x, y] of [[330, 420], [700, 690], [1080, 420]]) await p.mouse.click(x, y); await p.getByRole("button", { name: "Rund", exact: true }).click(); await p.locator("#trace-done").click(); const n = p.locator("#twin").getByLabel("Anzahl"); await n.fill("3"); await n.press("Enter"); } },
+  // Baum (Vision v0.16.0): Räume, eine Ebene und eine Achse, zwei Scheinwerfer symmetrisch
+  { name: "baum", start: "venue-saal", tun: async (p) => {
+    const turn = (end) => p.locator(`.tree [data-node${end}] .pk-turn`).first().click();
+    await p.locator("#left").getByText("Design", { exact: true }).click(); await p.locator("#plane-add").click(); await p.locator("#new-axis-y").click(); await p.waitForTimeout(300);
+    await turn('^="r:"'); await turn('$=":licht"'); await turn('^="t:"'); const lamps = p.locator('.tree [data-node^="i:"] .tr-open');
+    await lamps.first().click(); await lamps.last().click({ modifiers: ["Shift"] }); await arrange(p, "pair"); await p.locator('.tree [data-node^="p:"] .tr-open').last().click(); await p.getByRole("button", { name: "Nicht jetzt" }).click({ timeout: 2000 }).catch(() => {}); await p.mouse.move(560, 330); for (let k = 0; k < 4; k++) await p.mouse.wheel(0, -200); } },
 ].filter((s) => !only.length || only.includes(s.name));
 
 const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: "localhost,127.0.0.1" } : undefined;
