@@ -14,6 +14,7 @@ let pw; try { pw = createRequire(import.meta.url)("playwright"); } catch { pw = 
 
 // start: Adresse ?start=…, tun: was vor der Aufnahme passiert, web: Ausschnitt für die Webseite [x, y, Breite, Höhe] im Verhältnis 16:10
 const fit = (p) => p.getByRole("button", { name: "Alles zeigen" }).click();
+// Das Hallenbild (Webseite vision-venue.webp, Doku vision-halle.png) ist ein Ausschnitt aus docs/bilder/venue-halle.png im Repo vision
 const SHOTS = [
   { name: "start", start: "" },
   { name: "design", start: "buehne_l", web: [270, 290, 880, 550], tun: fit },
@@ -24,7 +25,7 @@ const SHOTS = [
   { name: "buehne", start: "buehne-mit-gelaender", web: [270, 150, 880, 550] },
   { name: "rack", start: "rack-side", web: [270, 120, 880, 550], tun: fit },
   { name: "rackblende", start: "rackblende-strom", web: [270, 190, 880, 550] },
-  { name: "venue", start: "venue-saal", web: [270, 200, 880, 550], tun: fit },
+  { name: "venue", start: "venue-saal", tun: fit },
   { name: "verkabeln", start: "rack-side", tun: async (p) => { await p.getByRole("button", { name: "Verkabeln", exact: true }).click(); } },
   { name: "patch", start: "buehne_l", tun: async (p) => { await p.getByRole("button", { name: "Patch", exact: true }).click(); } },
   { name: "effekte", start: "beispiel_effekte", tun: fit },
