@@ -59,6 +59,8 @@ const SHOTS = [
   { name: "bogen", start: "buehne_m", tun: async (p) => {
     await p.getByRole("button", { name: "Nicht jetzt" }).click({ timeout: 2000 }).catch(() => {}); await p.locator("#plane-add").click(); await p.locator("#new-path").click(); const go = async (x, y) => { await p.mouse.move(x, y, { steps: 3 }); await p.waitForTimeout(150); await p.mouse.click(x, y); }, piece = (name) => p.getByRole("button", { name, exact: true }).click();
     await go(330, 640); await go(430, 760); await piece("Bogen"); await go(640, 810); await piece("Gerade"); await go(900, 790); await p.locator("#trace-done").click(); await p.mouse.move(700, 500); await p.mouse.wheel(0, 200); } },
+  // Satz wählen und Menü (Vision v0.34.0): Doppelklick auf das linke Line-Array, dann Rechtsklick
+  { name: "symmetrie", start: "buehne_l", tun: async (p) => { const at = [372, 410]; await p.mouse.dblclick(...at); await p.waitForTimeout(400); await p.mouse.click(...at, { button: "right" }); await p.waitForTimeout(300); } },
 ].filter((s) => !only.length || only.includes(s.name));
 
 const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: "localhost,127.0.0.1" } : undefined;
