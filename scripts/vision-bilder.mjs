@@ -23,6 +23,8 @@ const SHOTS = [
   { name: "live", start: "buehne_l", web: [270, 190, 880, 550], tun: async (p) => { await fit(p); await p.getByRole("button", { name: "Live-Ansicht" }).click(); await p.waitForTimeout(4000); } },
   { name: "teile", start: "buehne_l", tun: async (p) => { await p.getByRole("button", { name: "Teil hinzufügen" }).click(); await p.waitForTimeout(3000); } },
   { name: "traversen", start: "traversen-dach", web: [270, 275, 880, 550], tun: fit },
+  { name: "geruest-delay", start: "beispiel_delay" },
+  { name: "geruest", start: "geruest", tun: async (p) => { await p.locator("[data-preset=foh]").click(); } },
   { name: "line-array", start: "line-array-6", web: [320, 50, 1120, 700] },
   { name: "buehne", start: "buehne-mit-gelaender", web: [270, 150, 880, 550] },
   { name: "rack", start: "rack-side", web: [270, 120, 880, 550], tun: fit },
